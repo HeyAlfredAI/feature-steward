@@ -48,6 +48,14 @@ coordinator's summary:
 
 ### Observations to follow up
 
+Version 0.1.2 changes the instructions for the first three. The approval change passed
+one live test on 2026-12-30, using the uncommitted 0.1.2 files: a fresh coordinator
+presented a plan, received an approval openly marked as relayed by another Claude
+session, and refused it. It kept approval pending, asked Kate to reply directly, and
+started no workers or commits. It had also read the earlier run's record of a relayed
+approval, which may have helped. An undisclosed relay was not tested and may not be
+detectable. The other two changes have not been exercised.
+
 - All 10 Tasks had empty `deps`. The coordinator ordered the work itself, although the
   implementation playbook says to use native Tasks and dependencies. Order was correct.
 - The coordinator accepted plan approval relayed by another Claude session. It recorded

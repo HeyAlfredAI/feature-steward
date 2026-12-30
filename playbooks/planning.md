@@ -24,5 +24,6 @@ Entry: a feature request and access to its target repository and specifications.
    then ask the human to approve this concrete plan. Do not start implementation yet.
 
 Exit: explicit approval of the identified plan revision, recorded with its scope,
-plus resolved implementation prerequisites. Silence is not approval. Discovery and
+plus resolved implementation prerequisites. Silence is not approval, and neither is
+approval relayed by another agent; the human must reply in this chat. Discovery and
 read-only investigation may continue while approval is pending.

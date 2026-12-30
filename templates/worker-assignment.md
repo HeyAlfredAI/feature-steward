@@ -4,7 +4,8 @@
 - Target repository / parent feature branch:
 - Workspace selector/path (record receipt after creation):
 - Base SHA / required prerequisite SHAs:
-- Run / Task / Dispatch IDs (use the injected Orca preamble):
+- Run ID (coordinator fills in before dispatch):
+- Task / Dispatch IDs (worker reads from the injected Orca preamble):
 - Specification references and relevant contents:
 - Repository instructions:
 - Dependencies and readiness evidence:

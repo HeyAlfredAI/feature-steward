@@ -5,7 +5,7 @@ acceptance criteria, and verification artifacts. Freeze the reviewed revision.
 
 Dispatch a fresh Orca reviewer who did not implement the reviewed work. Use a separate
 child worktree based on the exact result SHA; no concurrent edits to the author's
-workspace. Give the reviewer the review-report template and the following assignment:
+workspace. Give the reviewer the Run ID, review-report template, and this assignment:
 
 - Inspect the actual diff and connected code against specifications and acceptance
   criteria. Assess correctness, repository conventions, shared contracts, security,

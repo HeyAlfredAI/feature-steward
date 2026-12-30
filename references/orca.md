@@ -35,7 +35,7 @@ ORCA skills get orchestration --reference references/coordinator-loop.md
 ORCA skills get orchestration --reference references/placement-and-remote.md
 ORCA skills get orchestration --reference references/parallel-start.md
 ORCA orchestration run-create --environment local --objective "<feature>" --json
-ORCA orchestration task-create --environment local --run <run-id> --spec-file <absolute-assignment-path> --deps <json-array-of-task-ids> --json
+ORCA orchestration task-create --environment local --run <run-id> --spec-file <absolute-assignment-path> [--deps <json-array-of-task-ids>] --json
 ORCA orchestration task-list --environment local --run <run-id> --ready --brief
 ORCA orchestration worker-start --environment local --run <run-id> --task <task-id> --worktree new-child --name <slice-name> --base-branch <verified-ref-or-sha> --agent claude --json
 ```
@@ -46,7 +46,7 @@ the project visible in the app is the caller's project. Follow the installed pla
 guide if the workspace is ambiguous. V1 documents local execution only.
 
 The coordinator schedules workers: Runs and Tasks do not automatically launch them.
-`--deps` expresses task readiness, not review approval or Git content propagation.
+Optional `--deps` expresses task readiness, not review approval or Git content propagation.
 Inspect results before starting ready tasks. `--base-branch` selects a Git ref for a
 new worktree; verify the actual checkout and ancestor commits after creation.
 
@@ -66,7 +66,8 @@ ORCA orchestration worker-read --dispatch <dispatch-id>
 ORCA orchestration worker-show --dispatch <dispatch-id>
 ```
 
-Workers use their injected preamble's exact IDs/sender instructions. Completion is
+Workers use their injected preamble's exact Task/Dispatch IDs and sender instructions.
+The preamble omits the Run ID, so the assignment must supply it. Completion is
 a message type, not an `orchestration worker-done` subcommand:
 
 ```text

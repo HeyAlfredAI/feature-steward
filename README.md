@@ -59,7 +59,8 @@ future possibilities, not implemented features. Orca's own native state is used.
 Supply all feature/slice specification paths or accessible issue references. The
 coordinator reads repository instructions and implementation before proposing a DAG,
 ownership boundaries, shared foundation, tests, and decisions for approval. It stops
-before implementation until you approve that specific plan.
+before implementation until you approve that specific plan in the coordinator's chat.
+Approval relayed by another agent does not count.
 
 After approval it delegates implementation, coordinates contracts, commissions
 independent reviews, and integrates approved commits in dependency order. Dependent
@@ -115,7 +116,8 @@ To validate a future update:
 3. In a disposable Git repository, exercise foundation → parallel slices → dependent
    slice → ordered integration, verifying ancestry and running the fixture checks.
 4. With Claude available in Orca, install the skill and invoke it against disposable
-   specs. Verify it stops for planning approval; after approval, observe concurrent
+   specs. Verify it stops for planning approval and refuses a relayed approval. After
+   the human approves in the coordinator's chat, observe concurrent
    child workers, an ask/reply exchange, reports, a rejecting reviewer and remediation,
    dependent commit availability, integrated tests, and final independent review.
 5. Confirm no PR/default-branch merge occurs without separate authorization. Record
