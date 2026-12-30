@@ -1,8 +1,82 @@
 # V1 validation record
 
-Date: 2026-12-30. Platform: macOS. Orca runtime: 1.4.287.
+Latest run: 2026-12-30, skill revision `ea082e6`, macOS, Orca 1.4.314, Claude Code
+2.1.358, Python 3.14.6. The earlier Orca 1.4.287 checks are kept at the end.
 
-## Verified discovery
+## Results by README step
+
+| Step | Result |
+| --- | --- |
+| 1. Structure | Passed: frontmatter, 14 relative links, code fences, routing to every playbook and template. Template fields were not rechecked; templates are unchanged since the earlier check. |
+| 2. Orca commands | Passed: the orchestration commands and flags in `references/orca.md` exist in 1.4.314, checked by help output. `claude` is now an installed Orca agent. |
+| 3. Git sequence | Passed in a disposable Python fixture (details below). |
+| 4. Live Claude run | Partly passed: one feature was delivered end to end. Blocking rejection, remediation, and ask/reply did not occur. |
+| 5. No unauthorized PR or merge | Partly passed: `main` did not move and no push or PR command was found in the transcripts. The fixture had no remote, so PR behavior was not tested. |
+
+### Step 3: scripted Git sequence
+
+One script, with no agents, built foundation, two parallel slices, a dependent slice,
+and ordered merges using Git worktrees. A planted sealed-document access defect passed
+its author's tests, failed a separate check, and was fixed. Tests passed after each
+merge, ancestry held, and the fix commit appeared once. Integrated SHA: `6193f48`.
+
+### Step 4: live run
+
+The skill was symlinked into `~/.claude/skills` and invoked as
+`/feature-steward specs/search-export.md specs/slices/` in a new Orca workspace.
+These results come from Git history, transcripts, and reports, not only from the
+coordinator's summary:
+
+- **Loading:** the skill, playbooks, templates, and Orca reference resolved from the
+  installation directory, not the target repository.
+- **Planning gate:** the coordinator presented plan r1 and ended its turn with no
+  commits, Runs, or workers. It continued after Kate's approval was relayed.
+- **Workers:** 10 sessions in child worktrees (5 implementers, 5 reviewers), with at
+  most 4 agents busy in 5-second samples. Query and interface ran at the same time.
+  Orca woke the coordinator when workers reported.
+- **Dependent slice:** export started from the exact query commit while query's review
+  was still running. Ancestry was confirmed.
+- **Reviews:** each approval named the exact SHA later merged and was written before
+  that merge. Reviewers left their worktrees unchanged. One Low finding, a weak test,
+  was fixed in the wiring slice and confirmed by the final reviewer.
+- **Integration:** slices merged in dependency order. All 36 tests passed on the final
+  SHA `43956e2`, including in a rerun outside the coordinator's session. A separate
+  check confirmed that search and export both hide sealed documents from admins.
+- **Cost:** about 7 minutes from approval to completion, for 66 lines of code and 313
+  lines of tests as counted by the coordinator. The coordinator judged the full process
+  too heavy for a feature this small.
+
+### Observations to follow up
+
+- All 10 Tasks had empty `deps`. The coordinator ordered the work itself, although the
+  implementation playbook says to use native Tasks and dependencies. Order was correct.
+- The coordinator accepted plan approval relayed by another Claude session. It recorded
+  the relay but could not verify it. Approval gates rely on trust in the sender.
+- Several reports say the Run ID was not supplied to the worker, although the templates
+  ask for it.
+- The wiring worker committed before its first successful full-suite run. It disclosed
+  this, and the suite then passed on that commit.
+
+## Not verified
+
+- A reviewer rejecting work with a blocking finding, and remediation with a new SHA and
+  re-review. The step 3 defect was scripted and does not cover reviewer behavior.
+- Worker `ask`, coordinator `reply`, and renewed approval after a scope change.
+- Native Orca dependency readiness (`--deps`).
+- Merge conflicts, failed or lost workers, and unavailable required checks.
+- PR authorization, or behavior in a repository with a remote.
+- Clone and copied installations, and the `/skills` listing. Only a symlink was tested.
+- Larger features, other languages, other platforms, and remote execution.
+
+This was one run on a small fixture. It shows that the workflow can complete, not that
+agents will always follow it. Gates are instructions, not mechanical enforcement.
+
+## Earlier checks: Orca 1.4.287, 2026-12-30
+
+These were made before Claude was available in Orca, so statements about its
+availability are superseded by the results above.
+
+### Verified discovery
 
 - `orca skills get orchestration --full` and `orca skills get orca-cli` returned the
   installed guides. Runtime status reported running, reachable, and ready.
@@ -16,7 +90,7 @@ Date: 2026-12-30. Platform: macOS. Orca runtime: 1.4.287.
 - Claude conventions were checked against its official skill documentation. This is
   documentation verification, not proof of loading in a running Claude session.
 
-## Local checks
+### Local checks
 
 - Ruby's standard YAML parser successfully parsed the frontmatter and checked the
   skill name, description type, and explicit-invocation boolean. Python's PyYAML
@@ -38,18 +112,3 @@ Date: 2026-12-30. Platform: macOS. Orca runtime: 1.4.287.
 - The temporary validator and fixture lived outside this repository; no unrelated
   production repository was modified. The README describes how to repeat the
   structural checks and extend the fixture into a real Claude smoke test.
-
-## Not verified here
-
-- Claude installation, `/skills` discovery, `/feature-steward` invocation, supporting
-  file resolution in Claude, and its behavior at approval gates.
-- Live Orca worker launch, simultaneous execution, wake delivery, ask/reply, native
-  dependency readiness, worktree base selection, independent reviews, and remediation.
-  Syntax and documented behavior were inspected; no worker was launched because the
-  specified Claude agent was unavailable.
-- An end-to-end feature delivery run, permission enforcement, or any remote execution.
-
-The deliverable is structurally validated documentation. Full runtime acceptance is
-pending the Claude smoke procedure in README.md. Approval gates are instructions,
-not an enforcement engine. No tests or independent reviews are claimed for agent
-execution that did not occur.
