@@ -1,0 +1,28 @@
+# Planning
+
+Entry: a feature request and access to its target repository and specifications.
+
+1. Inspect repository instructions, Git status, current branch, and existing
+   implementation. Use CodeGraph first when required by repository instructions.
+   Read every feature and slice specification; resolve missing or conflicting inputs.
+2. Identify observable acceptance criteria and existing tests. Establish the baseline
+   with relevant checks; record pre-existing failures separately from regressions.
+3. Identify contracts, architectural decisions, migrations, compatibility concerns,
+   and risks. Keep shared foundation minimal: only what multiple slices require.
+   Specify migration ordering and verification without running production migrations.
+4. Construct an acyclic dependency graph. Separate implementation dependencies from
+   review/integration gates. Assign non-overlapping file ownership; serialize shared
+   files or put their necessary changes in the foundation. Include generated files,
+   lockfiles, schemas, and tests in ownership decisions.
+5. Specify the exact feature branch/base, foundation contents, slice boundaries,
+   prerequisite commits, test strategy, reviewer responsibilities, and safe concurrency.
+   Prefer useful parallelism over agent count; normally start at most four workers.
+6. Verify Orca readiness and available agents using the installed guide. Choose an
+   artifact location where assignments/reports remain accessible to their recipients.
+   Record paths and IDs in ordinary plan/report documents; build no state service.
+7. Complete the execution-plan template. Explain consequential decisions and risks,
+   then ask the human to approve this concrete plan. Do not start implementation yet.
+
+Exit: explicit approval of the identified plan revision, recorded with its scope,
+plus resolved implementation prerequisites. Silence is not approval. Discovery and
+read-only investigation may continue while approval is pending.
