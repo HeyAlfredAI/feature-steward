@@ -38,15 +38,32 @@ Supply the original base and integrated HEAD, all specs and slice reports, decis
 test evidence, and conflict resolutions. Require examination of cross-slice defects,
 inconsistent contracts, regressions, and untested interactions.
 
-Remediate blockers through workers, rerun affected checks (the full relevant suite
-when changes invalidate its prior result), and obtain independent approval of the
-final revision. Exit only with no blocking findings and current verification evidence.
+Remediate blockers through workers within the review playbook's rejection limit. Rerun
+affected checks (the full relevant suite when changes invalidate its prior result), and
+obtain independent approval of the final revision. Exit only with no blocking findings
+and current verification evidence.
 
 ## Human delivery gate
 
 Present the final SHA, delivered requirements, implementation summary, verification
 evidence, review dispositions, outstanding risks, and any blocked checks. State whether
-the implementation gates passed. Ask for explicit authorization only if PR creation
-or a merge is desired; otherwise finish with the local feature branch ready for review.
+the implementation gates passed.
+
+Check whether the default branch has commits that the final SHA lacks. Identify the
+repository the feature would merge into, which on a fork may not be `origin`, and fetch
+its default branch first; a cached ref may be stale. With no remote, use the local
+default branch and say so. Report missing commits and state that the test and review
+evidence does not cover that combination. If the fetch fails, report the comparison as
+unverified. Update the feature branch only if the human asks; then repeat the integrated
+testing and final independent review gates on the new SHA, and this check.
+
+Repeat the check when authorization arrives, immediately before creating a PR or merging.
+If the default branch has commits you have not reported, report them and ask again. If
+this check fails, do not proceed on the earlier authorization: retry it, or ask the human
+whether to go ahead with the comparison unverified. A yes to that covers that specific
+action even if the check fails again, but not if a later check finds unreported commits.
+
+Ask for explicit authorization only if PR creation or a merge is desired; otherwise
+finish with the local feature branch ready for review.
 PR authorization does not imply authorization to merge into main/the default branch.
 Never push or publish merely because the implementation plan was approved.
