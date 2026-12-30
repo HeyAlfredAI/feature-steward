@@ -9,7 +9,8 @@
 - The plan record, now with its own Run ID field, is updated at every gate and
   reconciled with Git and Orca on resume. The human must reconfirm approvals in a new
   session, or when compaction leaves them unconfirmed.
-- An answer to a question no longer counts as plan approval; the coordinator must ask.
+- An answer to another question no longer counts as plan approval; the coordinator must
+  ask whether the human approves the plan.
 - Delivery reports default-branch commits that the tested revision does not include,
   and checks again before a PR or merge.
 
