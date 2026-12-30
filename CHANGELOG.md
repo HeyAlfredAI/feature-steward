@@ -13,6 +13,8 @@
   ask whether the human approves the plan.
 - Delivery reports default-branch commits that the tested revision does not include,
   and checks again before a PR or merge.
+- The README recommends running the coordinator as an Orca chat, and explains how to
+  avoid stalled wake-ups in a terminal.
 
 ## 0.1.2 — 2026-12-30
 

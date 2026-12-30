@@ -44,6 +44,10 @@ These installation and invocation conventions follow the
 - Claude Code available and authenticated through an Orca-supported session.
 - A running Orca runtime with its bundled orchestration guide, native Tasks,
   `worker-start`, child worktrees with explicit base refs, and dispatch messaging.
+- Preferably, a coordinator running as an Orca chat. In a terminal, turn off **Prompt
+  suggestions** in Claude Code's `/config` first. Orca 1.4.327 reports a suggestion as an
+  unsent draft, which appears to hold back its wake-ups, so the run stalls silently. If
+  that happens, submit any short message, such as "check on the workers".
 - A target Git repository registered in Orca, with an agreed feature branch and a
   clean working tree for integration. Do not convert unrelated folders automatically.
 - Access to specifications, repository instructions, dependencies, and required tests.
