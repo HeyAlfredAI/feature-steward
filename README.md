@@ -10,7 +10,7 @@ Keep this repository as the version-controlled source. For personal use across
 projects, clone it directly to the skill directory:
 
 ```sh
-git clone https://github.com/selfinterest/feature-steward.git ~/.claude/skills/feature-steward
+git clone https://github.com/HeyAlfredAI/feature-steward.git ~/.claude/skills/feature-steward
 ```
 
 Alternatively, link your existing checkout on macOS/Linux:
