@@ -20,10 +20,13 @@ the approved feature base. A dirty working tree is not a shareable foundation.
    permitted files, contracts, acceptance criteria, tests, and escalation rules.
    Explicitly prohibit PR creation, default-branch merges, unrelated edits, and
    unilateral shared-contract changes. Give workers the report template contents.
+   Include the Run ID, since Orca's preamble gives workers only Task/Dispatch IDs.
+   Finish the assignment before creating its Task: Orca copies the text at that point,
+   and later file edits never reach the worker. Create a dependent's Task only once its
+   prerequisite SHAs are known.
 2. Use native Tasks and `worker-start` to create isolated child worktrees
    from the specified base. Start independent workers concurrently following Orca's
-   parallel-start reference; inspect every receipt. Put the Run ID in each assignment,
-   since Orca's preamble gives workers only Task/Dispatch IDs. Record all three IDs and
+   parallel-start reference; inspect every receipt. Record Run/Task/Dispatch IDs and
    returned worktree paths. Verify each child's HEAD/base before implementation.
 3. Order dependents from the approved plan's DAG. Native `--deps` is optional: when used,
    its readiness is necessary but insufficient. Either way, inspect prerequisite

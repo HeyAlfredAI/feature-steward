@@ -7,6 +7,8 @@
 - Made native Orca `--deps` optional. The coordinator orders work from the approved
   plan and still checks prerequisite evidence before each dependent start.
 - Coordinators now supply the Run ID, which Orca's worker preamble does not include.
+- Assignments must be final before their Task is created, because Orca stores the text
+  then. Dependent Tasks wait until their prerequisite SHAs are known.
 
 ## 0.1.1 — 2026-12-30
 

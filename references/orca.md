@@ -41,7 +41,9 @@ ORCA orchestration worker-start --environment local --run <run-id> --task <task-
 ```
 
 Substitute actual IDs and shell-quote arguments correctly. `--spec-file` is read on
-the calling machine. From the same-project Git workspace omit `--repo`; do not assume
+the calling machine when the Task is created, by `task-create` or by `worker-start`
+without `--task`. `worker-start --task` uses the stored text and does not reread the
+file. From the same-project Git workspace omit `--repo`; do not assume
 the project visible in the app is the caller's project. Follow the installed placement
 guide if the workspace is ambiguous. V1 documents local execution only.
 

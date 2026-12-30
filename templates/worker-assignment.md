@@ -2,9 +2,9 @@
 
 - Objective and deliverable:
 - Target repository / parent feature branch:
-- Workspace selector/path (record receipt after creation):
+- Workspace (worker confirms from its own checkout):
 - Base SHA / required prerequisite SHAs:
-- Run ID (coordinator fills in before dispatch):
+- Run ID (coordinator fills in before creating the Task):
 - Task / Dispatch IDs (worker reads from the injected Orca preamble):
 - Specification references and relevant contents:
 - Repository instructions:
