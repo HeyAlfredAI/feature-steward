@@ -6,9 +6,11 @@
   go to the human. The limit of two is a starting guess.
 - Planning recommends an ordinary session when a feature does not yield at least two
   slices that benefit from isolated workers.
-- The plan record is updated at every gate and reconciled with Git and Orca on resume.
-  A new session needs the human to reconfirm approvals.
-- Delivery reports default-branch commits that the tested revision does not include.
+- The plan record, now with its own Run ID field, is updated at every gate and
+  reconciled with Git and Orca on resume. The human must reconfirm approvals in a new
+  session, or when compaction leaves them unconfirmed.
+- Delivery reports default-branch commits that the tested revision does not include,
+  and checks again before a PR or merge.
 
 ## 0.1.2 — 2026-12-30
 

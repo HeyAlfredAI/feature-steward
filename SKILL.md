@@ -55,10 +55,12 @@ work. When nothing is actionable, end your turn so Orca can wake you. Do not pol
 On subsequent turns, preserve approvals and decisions already made in this session.
 
 Update the plan's approval and evidence record at every gate. After context compaction,
-or when resuming in a new session, reread it and reconcile it with Git history and
-Orca's task list before dispatching or integrating anything. Report discrepancies;
-do not guess. In a new session, recorded approvals are history, not authority: ask
-the human to reconfirm the plan and any other authorization still needed in this chat.
+or when resuming in a new session, reread it and reconcile it with Git history and all
+of the Run's Orca Tasks, not only ready ones, before dispatching or integrating anything.
+Inspect the Dispatches and reports of started or finished Tasks. Report discrepancies;
+do not guess. Recorded approvals are history, not authority. In a new session, or when
+compaction leaves you unable to confirm that the human approved this exact scope in this
+chat, ask them to reconfirm the plan and any other authorization still needed.
 
 ## Interfaces and evidence
 

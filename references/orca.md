@@ -37,6 +37,7 @@ ORCA skills get orchestration --reference references/parallel-start.md
 ORCA orchestration run-create --environment local --objective "<feature>" --json
 ORCA orchestration task-create --environment local --run <run-id> --spec-file <absolute-assignment-path> [--deps <json-array-of-task-ids>] --json
 ORCA orchestration task-list --environment local --run <run-id> --ready --brief
+ORCA orchestration task-list --environment local --run <run-id> --json
 ORCA orchestration worker-start --environment local --run <run-id> --task <task-id> --worktree new-child --name <slice-name> --base-branch <verified-ref-or-sha> --agent claude --json
 ```
 
@@ -46,6 +47,9 @@ without `--task`. `worker-start --task` uses the stored text and does not reread
 file. From the same-project Git workspace omit `--repo`; do not assume
 the project visible in the app is the caller's project. Follow the installed placement
 guide if the workspace is ambiguous. V1 documents local execution only.
+
+Record the Run ID in the plan as soon as `run-create` returns, before creating Tasks.
+`--ready` hides dispatched and finished Tasks; omit it when reconciling after a resume.
 
 The coordinator schedules workers: Runs and Tasks do not automatically launch them.
 Optional `--deps` expresses task readiness, not review approval or Git content propagation.

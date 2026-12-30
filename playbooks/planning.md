@@ -16,7 +16,10 @@ Entry: a feature request and access to its target repository and specifications.
    lockfiles, schemas, and tests in ownership decisions.
 5. Check that the feature needs this process. If it does not yield at least two slices
    that benefit from isolated workers, recommend an ordinary Claude Code session, say
-   why, and let the human choose before you complete the full plan.
+   why, and let the human choose before you complete the full plan. If they choose the
+   ordinary session, this skill's workflow ends here: skip the remaining steps, phases,
+   and gates, and do the work directly. PRs and default-branch merges still need
+   explicit human authorization.
 6. Specify the exact feature branch/base, foundation contents, slice boundaries,
    prerequisite commits, test strategy, reviewer responsibilities, and safe concurrency.
    Prefer useful parallelism over agent count; normally start at most four workers.
@@ -26,7 +29,8 @@ Entry: a feature request and access to its target repository and specifications.
 8. Complete the execution-plan template. Explain consequential decisions and risks,
    then ask the human to approve this concrete plan. Do not start implementation yet.
 
-Exit: explicit approval of the identified plan revision, recorded with its scope,
-plus resolved implementation prerequisites. Silence is not approval, and neither is
-approval relayed by another agent; the human must reply in this chat. Discovery and
-read-only investigation may continue while approval is pending.
+Exit: the human's choice of an ordinary session, or explicit approval of the identified
+plan revision, recorded with its scope, plus resolved implementation prerequisites.
+Silence is not approval, and neither is approval relayed by another agent; the human
+must reply in this chat. Discovery and read-only investigation may continue while
+approval is pending.
