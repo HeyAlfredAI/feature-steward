@@ -15,6 +15,7 @@
   and checks again before a PR or merge.
 - The README recommends running the coordinator as an Orca chat, and explains how to
   avoid stalled wake-ups in a terminal.
+- Recorded a live run in which the rejection limit held, on an earlier 0.1.3 revision.
 
 ## 0.1.2 — 2026-12-30
 

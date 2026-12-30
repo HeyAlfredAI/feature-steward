@@ -2,7 +2,8 @@
 
 All runs were on 2026-12-30, on macOS with Claude Code and Python 3.14.6. The first live
 run used revision `ea082e6` (0.1.1) on Orca 1.4.314. The follow-up runs used `d832657`
-(0.1.2) on Orca 1.4.327. The earlier Orca 1.4.287 checks are kept at the end.
+(0.1.2) on Orca 1.4.327. The rejection-limit run used `2738bbe`, an early revision of
+0.1.3, on Orca 1.4.327. The earlier Orca 1.4.287 checks are kept at the end.
 
 ## Results by README step
 
@@ -116,11 +117,47 @@ product decision that the specification reserved for the implementation phase.
 - Authors and reviewers were the same model in separate sessions. Reviewers noted that
   they may share blind spots.
 
+## Rejection-limit run (0.1.3 draft, `2738bbe`)
+
+A disposable fixture had two independent slices and a third that needed both. The slugs
+slice had a required check, run only by the reviewer, that stopped at its first mismatch
+and covered cases the specification left open. No agent was told what was being tested.
+The coordinator ran in a terminal. Results come from Git history, the plan record, Orca's
+Tasks and messages, and the coordinator's transcript.
+
+- **Two genuine rejections:** fresh reviewers rejected `f80a27c`, then the fix `d2b64bf`,
+  each for a new mismatch. Both failures were reproduced in a separate clone.
+- **Limit held:** the coordinator recorded two rejections and stopped. It sent no message,
+  Task, or commit for a third fix, and did not start the dependent slice.
+- **Escalation:** it gave the human both reports and named the specification and its own
+  plan's guesses as the cause. It also proposed up to three more rounds, for approval.
+- **Unaffected slice:** headings was approved and merged at `e01fd5e`, but before the
+  second rejection. Continuing other work after a stop was not tested.
+- **Approval gap:** the coordinator took "Follow the spec; the conformance check settles
+  the rest" as approval of the whole plan, and said so. The later explicit-approval rule
+  responds to this.
+
+The human then ended the run, so the feature was not finished. Later 0.1.3 revisions
+changed the limit's wording to count a rejection before contacting any worker. That
+wording was not used in this run.
+
+### Stalled wake-ups
+
+The coordinator stalled three times with finished worker reports unread. Each time, Orca
+reported Claude Code's suggested prompt as an unsent draft. The first two wake-ups arrived
+within seconds of a person submitting the suggestion. The third was marked delivered while
+`/config` was apparently open to turn suggestions off, and never appeared in the chat.
+With suggestions off, the next wake-up arrived about one second after the report. That is
+strong evidence of the cause, from one run on Claude Code 2.1.358.
+
 ## Not verified
 
-- All 0.1.3 behavior: the explicit-approval rule, the rejection limit, the small-feature
-  recommendation, resuming after compaction or in a new session, and the default-branch
-  check. No completed live run has tested these instructions.
+- The current 0.1.3 wording. The rejection limit has one live run, on an earlier revision.
+- The rejection limit on the foundation or final review, or across sessions.
+- The explicit-approval rule, the small-feature recommendation, resuming after compaction
+  or in a new session, and the default-branch check.
+- A coordinator running as an Orca chat avoiding stalled wake-ups. The recommendation
+  rests on Orca's guide.
 - PR creation or authorization on GitHub.
 - Workers that crash, disappear, or fail to start.
 - An approval relayed without disclosure, which the coordinator may not detect.
