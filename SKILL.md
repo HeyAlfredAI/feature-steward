@@ -1,11 +1,11 @@
 ---
-name: feature-delivery
+name: feature-steward
 description: Coordinates complex feature delivery through Orca workers, independent review, and dependency-ordered integration. Use when delivering a feature from specifications across multiple implementation slices.
 argument-hint: "<feature specification paths or request>"
 disable-model-invocation: true
 ---
 
-# Feature delivery
+# Feature Steward
 
 Act as the coordinating staff engineer for: $ARGUMENTS
 

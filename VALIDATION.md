@@ -41,7 +41,7 @@ Date: 2026-12-30. Platform: macOS. Orca runtime: 1.4.287.
 
 ## Not verified here
 
-- Claude installation, `/skills` discovery, `/feature-delivery` invocation, supporting
+- Claude installation, `/skills` discovery, `/feature-steward` invocation, supporting
   file resolution in Claude, and its behavior at approval gates.
 - Live Orca worker launch, simultaneous execution, wake delivery, ask/reply, native
   dependency readiness, worktree base selection, independent reviews, and remediation.

@@ -1,4 +1,4 @@
-# Feature delivery
+# Feature Steward
 
 A reusable Claude Code skill that makes Claude the coordinating staff engineer for
 complex feature work. Orca supplies workers, isolated worktrees, Tasks, and messaging;
@@ -7,30 +7,30 @@ the skill supplies planning, handoff formats, independent review, and evidence g
 ## Install
 
 Keep this repository as the version-controlled source. For personal use across
-projects, clone it directly to the skill directory (replace the URL):
+projects, clone it directly to the skill directory:
 
 ```sh
-git clone <repository-url> ~/.claude/skills/feature-delivery
+git clone https://github.com/selfinterest/feature-steward.git ~/.claude/skills/feature-steward
 ```
 
 Alternatively, link your existing checkout on macOS/Linux:
 
 ```sh
 mkdir -p ~/.claude/skills
-ln -s /absolute/path/to/feature-delivery ~/.claude/skills/feature-delivery
+ln -s /absolute/path/to/feature-steward ~/.claude/skills/feature-steward
 ```
 
 Do not overwrite an existing installation. For a team installation, copy `SKILL.md`,
 `playbooks/`, `templates/`, `references/`, `examples/`, `README.md`, `VALIDATION.md`, and `CHANGELOG.md`
-into the target repository's `.claude/skills/feature-delivery/` and commit them there.
+into the target repository's `.claude/skills/feature-steward/` and commit them there.
 Do not copy this repository's `.git/`.
 
 Start a fresh Claude Code session in the target project's Orca workspace. Check
-`/skills` for `feature-delivery`, then invoke it explicitly:
+`/skills` for `feature-steward`, then invoke it explicitly:
 
 ```text
-/feature-delivery specs/search-export.md specs/slices/
-/feature-delivery Implement the approved feature described in docs/features/import.md
+/feature-steward specs/search-export.md specs/slices/
+/feature-steward Implement the approved feature described in docs/features/import.md
 ```
 
 The skill runs in the coordinator's conversation, with phase files loaded as needed.
@@ -99,7 +99,7 @@ human review remain necessary. Missing required evidence blocks the affected gat
 3. Commit the reviewed update. For clone installations, use `git pull --ff-only`
    after checking for local edits. Symlink installations follow their source checkout;
    copied installations require copying the updated files together.
-4. Start a fresh Claude session and verify `/skills` and `/feature-delivery` again.
+4. Start a fresh Claude session and verify `/skills` and `/feature-steward` again.
    For rollback, select a previously reviewed commit or restore its complete file set.
    The skill must never modify its own instructions during feature execution.
 
