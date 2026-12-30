@@ -118,7 +118,7 @@ product decision that the specification reserved for the implementation phase.
 
 ## Not verified
 
-- All 0.1.3 behavior: the rejection limit, the small-feature recommendation, resuming
+- All 0.1.3 behavior: the explicit-approval rule, the rejection limit, the small-feature recommendation, resuming
   after compaction or in a new session, and the default-branch check. No live run has
   used these instructions.
 - PR creation or authorization on GitHub.

@@ -31,6 +31,6 @@ Entry: a feature request and access to its target repository and specifications.
 
 Exit: the human's choice of an ordinary session, or explicit approval of the identified
 plan revision, recorded with its scope, plus resolved implementation prerequisites.
-Silence is not approval, and neither is approval relayed by another agent; the human
-must reply in this chat. Discovery and read-only investigation may continue while
+Silence is not approval, and neither is an answer to a question or approval relayed by
+another agent; the human must clearly approve the plan in this chat. Discovery and read-only investigation may continue while
 approval is pending.
