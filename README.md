@@ -60,12 +60,15 @@ Supply all feature/slice specification paths or accessible issue references. The
 coordinator reads repository instructions and implementation before proposing a DAG,
 ownership boundaries, shared foundation, tests, and decisions for approval. It stops
 before implementation until you approve that specific plan in the coordinator's chat.
-Approval relayed by another agent does not count.
+Approval relayed by another agent does not count. If the feature is too small to benefit
+from separate workers, it recommends an ordinary session instead and lets you choose.
 
 After approval it delegates implementation, coordinates contracts, commissions
 independent reviews, and integrates approved commits in dependency order. Dependent
 implementation can start before unrelated work finishes. Every gate requires evidence;
 task completion and the worker's own confidence do not count as independent review.
+Two rejections of the same slice, or of the final feature, bring the decision back to
+you. If you resume in a new session, the coordinator asks you to reconfirm approvals.
 
 Project-specific commands and conventions belong in the target repository and plan,
 not this skill. Workers receive self-contained assignments because they may not inherit

@@ -46,8 +46,10 @@ List nodes and directed prerequisite → dependent edges; check for cycles.
 
 - Human approval: pending / approved; plan revision and message reference:
 - Consequential amendments and approvals:
-- Foundation SHA and readiness evidence:
-- Slice → Run/Task/Dispatch IDs, workspace, result SHA, report, review disposition:
-- Integrated SHA, test evidence, final review:
+- Foundation SHA, readiness evidence, rejection count:
+- Slice → Run/Task/Dispatch IDs, workspace, result SHA, report, review disposition, rejection count:
+- Integrated SHA, test evidence, final review, rejection count:
+- Default-branch commits missing from the integrated SHA (checked when, against which ref):
+- Session resumptions: discrepancies found, human reconfirmation reference:
 - PR authorization: not granted / explicit message reference:
 - Default-branch merge authorization: not granted / explicit message reference:

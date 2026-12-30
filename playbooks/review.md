@@ -33,6 +33,13 @@ of remediation, including regression checks and the new SHA. A previous approval
 does not cover later changes. Track each finding as fixed with evidence, invalid with
 evidence, or outstanding; never silently downgrade blockers to obtain approval.
 
+Record each rejection in the plan. After two rejections for blocking findings on the
+same slice, the foundation, or the final integrated feature, stop remediating it. Give
+the human both reports and your view of whether the specification, contract, or plan is at fault.
+Resume only as the human directs: revise the plan, allow another attempt, or stop.
+Continue unaffected slices. Rejections caused only by unavailable checks do not count;
+those are blockers to report. A new worker, Task, or session does not reset the count.
+
 Exit: an independent approval for the current SHA, no unresolved blocking findings,
 and evidence for required checks. Record low-severity deferrals and their risks.
 Reviewer Task completion alone never opens the gate.

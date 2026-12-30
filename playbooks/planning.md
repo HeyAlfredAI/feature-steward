@@ -14,13 +14,16 @@ Entry: a feature request and access to its target repository and specifications.
    review/integration gates. Assign non-overlapping file ownership; serialize shared
    files or put their necessary changes in the foundation. Include generated files,
    lockfiles, schemas, and tests in ownership decisions.
-5. Specify the exact feature branch/base, foundation contents, slice boundaries,
+5. Check that the feature needs this process. If it does not yield at least two slices
+   that benefit from isolated workers, recommend an ordinary Claude Code session, say
+   why, and let the human choose before you complete the full plan.
+6. Specify the exact feature branch/base, foundation contents, slice boundaries,
    prerequisite commits, test strategy, reviewer responsibilities, and safe concurrency.
    Prefer useful parallelism over agent count; normally start at most four workers.
-6. Verify Orca readiness and available agents using the installed guide. Choose an
+7. Verify Orca readiness and available agents using the installed guide. Choose an
    artifact location where assignments/reports remain accessible to their recipients.
    Record paths and IDs in ordinary plan/report documents; build no state service.
-7. Complete the execution-plan template. Explain consequential decisions and risks,
+8. Complete the execution-plan template. Explain consequential decisions and risks,
    then ask the human to approve this concrete plan. Do not start implementation yet.
 
 Exit: explicit approval of the identified plan revision, recorded with its scope,

@@ -46,7 +46,15 @@ final revision. Exit only with no blocking findings and current verification evi
 
 Present the final SHA, delivered requirements, implementation summary, verification
 evidence, review dispositions, outstanding risks, and any blocked checks. State whether
-the implementation gates passed. Ask for explicit authorization only if PR creation
-or a merge is desired; otherwise finish with the local feature branch ready for review.
+the implementation gates passed.
+
+Check whether the default branch has commits that the final SHA lacks, using current
+remote refs where available. If so, report them and state that the test and review
+evidence does not cover that combination. If you cannot check, say so. Update the
+feature branch only if the human asks; then repeat the integrated testing and final
+independent review gates on the new SHA.
+
+Ask for explicit authorization only if PR creation or a merge is desired; otherwise
+finish with the local feature branch ready for review.
 PR authorization does not imply authorization to merge into main/the default branch.
 Never push or publish merely because the implementation plan was approved.

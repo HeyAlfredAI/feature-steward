@@ -94,5 +94,6 @@ assuming the original Task was reopened.
 Follow the exact receipt and installed recovery reference. Do not blindly retry
 `worker-start`, `send`, or `reply`, create duplicate Tasks, or reset state. Unknown
 liveness does not prove exit. Report unavailable capabilities and blocked gates;
-V1 implements no automatic session recovery. Native resource cleanup must follow
-Orca's ownership/liveness rules and preserve user-owned or uncertain resources.
+V1 implements no automatic session recovery; resume manually as `SKILL.md` describes.
+Native resource cleanup must follow Orca's ownership/liveness rules and preserve
+user-owned or uncertain resources.
