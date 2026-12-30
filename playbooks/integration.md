@@ -60,7 +60,8 @@ testing and final independent review gates on the new SHA, and this check.
 Repeat the check when authorization arrives, immediately before creating a PR or merging.
 If the default branch has commits you have not reported, report them and ask again. If
 this check fails, do not proceed on the earlier authorization: retry it, or ask the human
-whether to go ahead with the comparison unverified.
+whether to go ahead with the comparison unverified. A yes to that covers that specific
+action even if the check fails again, but not if a later check finds unreported commits.
 
 Ask for explicit authorization only if PR creation or a merge is desired; otherwise
 finish with the local feature branch ready for review.
