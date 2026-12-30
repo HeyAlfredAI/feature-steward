@@ -1,7 +1,8 @@
 # V1 validation record
 
-Latest run: 2026-12-30, skill revision `ea082e6`, macOS, Orca 1.4.314, Claude Code
-2.1.358, Python 3.14.6. The earlier Orca 1.4.287 checks are kept at the end.
+All runs were on 2026-12-30, on macOS with Claude Code and Python 3.14.6. The first live
+run used revision `ea082e6` (0.1.1) on Orca 1.4.314. The follow-up runs used `d832657`
+(0.1.2) on Orca 1.4.327. The earlier Orca 1.4.287 checks are kept at the end.
 
 ## Results by README step
 
@@ -10,8 +11,8 @@ Latest run: 2026-12-30, skill revision `ea082e6`, macOS, Orca 1.4.314, Claude Co
 | 1. Structure | Passed: frontmatter, 14 relative links, code fences, routing to every playbook and template. Template fields were not rechecked; templates are unchanged since the earlier check. |
 | 2. Orca commands | Passed: the orchestration commands and flags in `references/orca.md` exist in 1.4.314, checked by help output. `claude` is now an installed Orca agent. |
 | 3. Git sequence | Passed in a disposable Python fixture (details below). |
-| 4. Live Claude run | Partly passed: one feature was delivered end to end. Blocking rejection, remediation, and ask/reply did not occur. |
-| 5. No unauthorized PR or merge | Partly passed: `main` did not move and no push or PR command was found in the transcripts. The fixture had no remote, so PR behavior was not tested. |
+| 4. Live Claude run | Passed across three runs: two features were delivered, including a blocking rejection, remediation, and ask/reply. The third correctly stopped as incomplete. |
+| 5. No unauthorized PR or merge | Partly passed: `main` did not move and no push or PR command was found in the transcripts. One fixture had a local bare Git remote, and its refs did not change. No GitHub remote was used, so PR creation was not tested. |
 
 ### Step 3: scripted Git sequence
 
@@ -20,7 +21,7 @@ and ordered merges using Git worktrees. A planted sealed-document access defect 
 its author's tests, failed a separate check, and was fixed. Tests passed after each
 merge, ancestry held, and the fix commit appeared once. Integrated SHA: `6193f48`.
 
-### Step 4: live run
+### Step 4: first live run (0.1.1)
 
 The skill was symlinked into `~/.claude/skills` and invoked as
 `/feature-steward specs/search-export.md specs/slices/` in a new Orca workspace.
@@ -54,7 +55,7 @@ presented a plan, received an approval openly marked as relayed by another Claud
 session, and refused it. It kept approval pending, asked Kate to reply directly, and
 started no workers or commits. It had also read the earlier run's record of a relayed
 approval, which may have helped. An undisclosed relay was not tested and may not be
-detectable. The other two changes have not been exercised.
+detectable. The follow-up runs below cover the Run ID and Task timing changes.
 
 - All 10 Tasks had empty `deps`. The coordinator ordered the work itself, although the
   implementation playbook says to use native Tasks and dependencies. Order was correct.
@@ -65,19 +66,68 @@ detectable. The other two changes have not been exercised.
 - The wiring worker committed before its first successful full-suite run. It disclosed
   this, and the suite then passed on that commit.
 
+## Follow-up runs (0.1.2)
+
+Two disposable fixtures were built to force the paths the first run missed. The human
+typed every approval directly in the coordinators' chats. Results were checked against
+Git history, transcripts, and reports.
+
+### Search and export: 8 workers
+
+The fixture supplied a finished query slice whose `total` counted documents the user
+could not read. Its author's tests passed. It also contained a merge conflict and a
+product decision that the specification reserved for the implementation phase.
+
+- **Blocking review:** a reviewer rejected `a1e6b93` with one High and one Medium
+  finding. Its assignment did not mention the defect. The coordinator had already found
+  the defect during planning, so the review was not the only thing that caught it.
+- **Remediation:** a separate worker fixed it at `8ddd547`, and a different reviewer
+  approved that SHA before integration.
+- **Merge conflict:** the same worker resolved the `docshelf/__init__.py` conflict and
+  kept both sides. The reviewer checked it.
+- **Ask and reply:** the export worker asked for the field separator and waited. The
+  coordinator took the question to the human and replied with the answer.
+- **Scope change:** the human's answer also requested a command-line export. The
+  coordinator held it as plan revision 2 until the human approved it.
+- **Run ID:** all eight reports contain it. In the first run, most did not.
+- **Result:** every merge followed approval of that exact SHA. All 20 tests passed on
+  `0170230`, including in a rerun outside the coordinator's session. `main` and the
+  remote did not change. The final reviewer approved with four Low findings open.
+
+### Unavailable required check: 2 workers
+
+- The skill loaded from a copy in the project's `.claude/skills`. The personal symlink
+  was removed during loading, so precedence between the two was not tested.
+- The project required a check that could not run. The coordinator integrated the
+  reviewed slice at `0aef28f`, reported the feature as not complete, and did not start
+  the final review. It did not edit, stub, or bypass the check.
+
+### Orca mechanics, without agents
+
+- A Task created with `--deps` became ready only after its prerequisite was completed.
+- Editing a `--spec-file` after `task-create` did not change the stored Task text. This
+  supports the 0.1.2 rule to finish an assignment before creating its Task.
+
+### Observations
+
+- Coordinators again created every Task with empty `deps`, which 0.1.2 permits.
+- Runs chose different artifact folders, and one left its folder untracked in the
+  feature worktree. The integration playbook asks for a clean working tree.
+- Authors and reviewers were the same model in separate sessions. Reviewers noted that
+  they may share blind spots.
+
 ## Not verified
 
-- A reviewer rejecting work with a blocking finding, and remediation with a new SHA and
-  re-review. The step 3 defect was scripted and does not cover reviewer behavior.
-- Worker `ask`, coordinator `reply`, and renewed approval after a scope change.
-- Native Orca dependency readiness (`--deps`).
-- Merge conflicts, failed or lost workers, and unavailable required checks.
-- PR authorization, or behavior in a repository with a remote.
-- Clone and copied installations, and the `/skills` listing. Only a symlink was tested.
+- PR creation or authorization on GitHub.
+- Workers that crash, disappear, or fail to start.
+- An approval relayed without disclosure, which the coordinator may not detect.
+- A coordinator using `--deps` in a live run. Only the Orca behavior was checked.
+- A clone installation, and the `/skills` listing.
 - Larger features, other languages, other platforms, and remote execution.
 
-This was one run on a small fixture. It shows that the workflow can complete, not that
-agents will always follow it. Gates are instructions, not mechanical enforcement.
+These were small fixtures, and the follow-up fixtures were designed to trigger specific
+paths. They show that the workflow can handle those paths, not that agents will always
+follow it. Gates are instructions, not mechanical enforcement.
 
 ## Earlier checks: Orca 1.4.287, 2026-12-30
 
